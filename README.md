@@ -7,9 +7,9 @@ Park café's website
 ### Technologies
 
 Development: Artificial intelligence driven, Visual Studio Code  
-Markup: HTML, CSS  
+Markup languages: HTML, CSS  
 Programming language: JavaScript  
-Formatting: “.editorconfig”, “.vscode/…”, Prettier  
+Formatting: “.editorconfig”, “.vscode/…”, Prettier
 
 ## State
 

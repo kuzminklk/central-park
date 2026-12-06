@@ -12,6 +12,14 @@
 | Repository        | https://github.com/kuzminklk/central-park (`repoId` `1354886472`) |
 | Production domain | https://central-park-volkovysk.vercel.app                         |
 
+The project was migrated from `framework: null` to `nextjs` via the Composio **Vercel** MCP toolkit (`VERCEL_UPDATE_PROJECT2`) and deployed from `main` (`repoId` `1354886472`).
+
+## Deployment history
+
+| Date       | Deployment                         | Result                                                                   |
+| ---------- | ---------------------------------- | ------------------------------------------------------------------------ |
+| 2026-12-07 | `dpl_C5rorjsiFBPRgfK7y3j4LuAf8Cfg` | Production `READY`, aliased to https://central-park-volkovysk.vercel.app |
+
 ## Required configuration
 
 - Framework preset: `nextjs` (migrated from the legacy static HTML sketch).
@@ -25,3 +33,8 @@
 1. Push `main` to GitHub (`git push origin main`).
 2. Trigger `VERCEL_CREATE_NEW_DEPLOYMENT` for `project: prj_W0PPNef2kskQAEQili73AgKOEfUu` with `gitSource: { type: "github", repoId: "1354886472", ref: "main" }` and `target: "production"`.
 3. Poll `VERCEL_GET_DEPLOYMENT` until `readyState` is `READY`.
+
+## Rollback
+
+1. List deployments with `VERCEL_GET_DEPLOYMENTS` for `prj_W0PPNef2kskQAEQili73AgKOEfUu`.
+2. Re-deploy the last `READY` `deploymentId` or commit SHA via `VERCEL_CREATE_NEW_DEPLOYMENT`.

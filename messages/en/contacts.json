@@ -1,0 +1,18 @@
+{
+	"contacts": {
+		"kicker": "Contacts & booking",
+		"title": "Meet us in the park",
+		"lead": "Call ahead to reserve a dressed evening table or check open seats for the next excursion from Volkovysk.",
+		"cafeCardTitle": "Café & table reservations",
+		"cafeCardDesc": "Breakfasts, Roman pizza, takeaway pastry, private dinners, and celebrations.",
+		"travelCardTitle": "Central Park Travel Center",
+		"travelCardDesc": "One-day trips departing from Volkovysk, summer river kayaking, and custom holiday packages (Viber / Telegram).",
+		"locationTitle": "Where to find us",
+		"hoursTitle": "Opening hours",
+		"coordinatesLabel": "Coordinates",
+		"instagramCardTitle": "Live schedule & stories",
+		"instagramCardDesc": "Weekly specials, ceramics sign-ups, cinema nights, and upcoming travel dates are announced on Instagram.",
+		"tableClothTitle": "Dressed tables & private events",
+		"tableClothDesc": "Ask for a tablecloth when booking by phone and we will set your table for the evening. Private parties and birthdays can be scheduled flexibly."
+	}
+}

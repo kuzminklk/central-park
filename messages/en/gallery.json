@@ -1,0 +1,17 @@
+{
+	"gallery": {
+		"kicker": "Park moments",
+		"title": "Photo gallery",
+		"lead": "Curated photographs of our kitchen, coffee bar, Ben summer terrace, Belarus excursions, and artisan merch from @central.park.volkovysk.",
+		"filterLabel": "Filter gallery by category",
+		"filters": {
+			"all": "All photos",
+			"food": "Food & coffee",
+			"interior": "Cabin & park",
+			"events": "Events",
+			"travel": "Travel",
+			"merch": "Merch"
+		},
+		"openPost": "Open post on Instagram"
+	}
+}

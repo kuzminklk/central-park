@@ -1,0 +1,19 @@
+{
+	"common": {
+		"brand": "Централ Парк",
+		"bookTable": "Забронировать стол",
+		"callCafe": "Позвонить в кафе",
+		"callTravel": "Позвонить в центр туризма",
+		"phoneAria": "Позвонить для бронирования столика: +375 33 917-44-49",
+		"travelPhoneAria": "Позвонить в центр туризма: +375 33 654-44-40",
+		"openInstagram": "Instagram @central.park.volkovysk",
+		"openYandexMaps": "Открыть в Яндекс Картах",
+		"openGoogleMaps": "Открыть в Google Maps",
+		"openOsm": "Открыть на OpenStreetMap",
+		"viewMenu": "Смотреть меню",
+		"viewTravelEvents": "Путешествия и афиша",
+		"viewGallery": "Вся галерея",
+		"clothNote": "По предварительному заказу нарядим ваш столик скатертью.",
+		"petFriendly": "Можно с домашними животными"
+	}
+}

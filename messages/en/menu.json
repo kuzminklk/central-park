@@ -1,0 +1,19 @@
+{
+	"menu": {
+		"kicker": "Menu & bakery",
+		"title": "Kitchen, coffee & seasonal pours",
+		"lead": "We bake our own brioche and weekend pies, pull crisp Roman pizzas, and craft specialty coffee — inside the cabin, takeaway into the park, and at Ben in summer.",
+		"filterLabel": "Filter menu categories",
+		"allCategories": "All sections",
+		"empty": "No published dishes in this section yet.",
+		"waiterNote": "Verified prices are shown in BYN; ask our baristas or servers for daily specials and current full-menu pricing.",
+		"tags": {
+			"signature": "House signature",
+			"seasonal": "Seasonal",
+			"bakery": "House bakery",
+			"zeroProof": "0% option",
+			"altMilk": "Lactose-free / decaf",
+			"fitness": "Balance Gym × CP"
+		}
+	}
+}

@@ -1,0 +1,16 @@
+{
+	"a11y": {
+		"skipToContent": "Перейти к содержимому",
+		"primaryNav": "Основная навигация",
+		"languageSwitch": "Выбор языка",
+		"themeSwitchToDark": "Включить ночную тему",
+		"themeSwitchToLight": "Включить дневную тему",
+		"openMenu": "Открыть меню",
+		"closeMenu": "Закрыть меню",
+		"externalLink": "откроется в новой вкладке",
+		"lightbox": "Просмотр фотографии",
+		"closeLightbox": "Закрыть просмотр",
+		"prevPhoto": "Предыдущая фотография",
+		"nextPhoto": "Следующая фотография"
+	}
+}

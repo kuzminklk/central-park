@@ -1,0 +1,19 @@
+{
+	"common": {
+		"brand": "Central Park",
+		"bookTable": "Book a table",
+		"callCafe": "Call the café",
+		"callTravel": "Call the travel desk",
+		"phoneAria": "Call to book a table: +375 33 917-44-49",
+		"travelPhoneAria": "Call the travel desk: +375 33 654-44-40",
+		"openInstagram": "Instagram @central.park.volkovysk",
+		"openYandexMaps": "Open in Yandex Maps",
+		"openGoogleMaps": "Open in Google Maps",
+		"openOsm": "Open on OpenStreetMap",
+		"viewMenu": "Explore menu",
+		"viewTravelEvents": "Travel & events",
+		"viewGallery": "Full gallery",
+		"clothNote": "Reserved tables can be dressed with a cotton tablecloth on request.",
+		"petFriendly": "Pet-friendly space"
+	}
+}

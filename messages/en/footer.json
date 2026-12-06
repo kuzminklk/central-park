@@ -1,0 +1,19 @@
+{
+	"footer": {
+		"about": "Central Park Café at 24 Pankovoy St in Volkovysk City Park. House-baked brioche, Roman pizza, specialty coffee, day trips across Belarus, and community evenings.",
+		"navLabel": "Navigation",
+		"contactsLabel": "Contacts",
+		"addressLabel": "Address",
+		"hoursLabel": "Café",
+		"phoneLabel": "Booking",
+		"travelLabel": "Travel desk",
+		"instagramLabel": "Instagram",
+		"mapsLabel": "Map",
+		"copyright": "© Central Park Café, Volkovysk",
+		"legal": "24 Pankovoy St (City Park), Volkovysk",
+		"creditProjectPrefix": "Created as part of",
+		"creditProject": "Digital Belarus",
+		"creditAuthor": "Author — Daniil Kuzmin",
+		"creditSource": "Source code on GitHub"
+	}
+}

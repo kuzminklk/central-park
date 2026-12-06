@@ -1,0 +1,10 @@
+{
+	"nav": {
+		"home": "Home",
+		"menu": "Menu",
+		"travelEvents": "Travel & Events",
+		"gallery": "Gallery",
+		"about": "About",
+		"contacts": "Contacts"
+	}
+}

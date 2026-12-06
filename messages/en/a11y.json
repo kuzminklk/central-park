@@ -1,0 +1,16 @@
+{
+	"a11y": {
+		"skipToContent": "Skip to content",
+		"primaryNav": "Primary navigation",
+		"languageSwitch": "Language selector",
+		"themeSwitchToDark": "Switch to dark theme",
+		"themeSwitchToLight": "Switch to light theme",
+		"openMenu": "Open menu",
+		"closeMenu": "Close menu",
+		"externalLink": "opens in a new tab",
+		"lightbox": "Photo viewer",
+		"closeLightbox": "Close viewer",
+		"prevPhoto": "Previous photo",
+		"nextPhoto": "Next photo"
+	}
+}

@@ -1,6 +1,6 @@
 'use client';
 
-import {useSyncExternalStore} from 'react';
+import {useEffect, useLayoutEffect, useSyncExternalStore} from 'react';
 import {Moon, Sun} from '@/components/ui/Icons';
 import {
 	PREFERS_DARK_QUERY,
@@ -8,25 +8,35 @@ import {
 	THEME_STORAGE_KEY,
 	applyTheme,
 	readClientTheme,
+	syncDomTheme,
 	type Theme,
 } from './theme';
 import styles from './ThemeSwitcher.module.css';
+
+const useIsomorphicLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
 
 function subscribe(callback: () => void) {
 	if (typeof window === 'undefined') return () => {};
 	const media = window.matchMedia?.(PREFERS_DARK_QUERY);
 	const onStorage = (event: StorageEvent) => {
-		if (event.key === THEME_STORAGE_KEY) callback();
+		if (event.key === THEME_STORAGE_KEY) {
+			syncDomTheme(readClientTheme());
+			callback();
+		}
+	};
+	const onMediaChange = () => {
+		syncDomTheme(readClientTheme());
+		callback();
 	};
 
 	window.addEventListener(THEME_EVENT, callback);
 	window.addEventListener('storage', onStorage);
-	media?.addEventListener('change', callback);
+	media?.addEventListener('change', onMediaChange);
 
 	return () => {
 		window.removeEventListener(THEME_EVENT, callback);
 		window.removeEventListener('storage', onStorage);
-		media?.removeEventListener('change', callback);
+		media?.removeEventListener('change', onMediaChange);
 	};
 }
 
@@ -42,6 +52,25 @@ export default function ThemeSwitcher({
 	const theme = useSyncExternalStore(subscribe, readClientTheme, getServerSnapshot);
 	const isDark = theme === 'dark';
 	const nextLabel = isDark ? toLightLabel : toDarkLabel;
+
+	useIsomorphicLayoutEffect(() => {
+		const root = document.documentElement;
+		syncDomTheme(theme);
+
+		if (typeof MutationObserver === 'undefined') return;
+		const observer = new MutationObserver(() => {
+			const authoritative = readClientTheme();
+			if (root.dataset.theme !== authoritative || root.style.colorScheme !== authoritative) {
+				syncDomTheme(authoritative);
+			}
+		});
+		observer.observe(root, {
+			attributes: true,
+			attributeFilter: ['data-theme', 'lang', 'style'],
+		});
+
+		return () => observer.disconnect();
+	}, [theme]);
 
 	const handleToggle = () => {
 		applyTheme(isDark ? 'light' : 'dark');

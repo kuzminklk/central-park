@@ -1,0 +1,60 @@
+.mark {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.7rem;
+	color: var(--brand-ink);
+}
+
+.dark {
+	color: var(--lime);
+}
+
+.emblem {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 2.35rem;
+	height: 2.35rem;
+	border-radius: 50%;
+	border: 1px solid currentColor;
+	flex-shrink: 0;
+}
+
+.leaf {
+	width: 1.35rem;
+	height: 1.55rem;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.75;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.text {
+	display: flex;
+	flex-direction: column;
+	line-height: 1.08;
+}
+
+.title {
+	font-size: 1.15rem;
+	font-weight: 600;
+	letter-spacing: -0.02em;
+}
+
+.dark .title {
+	color: var(--ink-on-dark);
+}
+
+.eyebrow {
+	margin-top: 0.16rem;
+	font-size: 0.625rem;
+	font-weight: 700;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--ink-muted);
+}
+
+.dark .eyebrow {
+	color: var(--ink-on-dark-muted);
+}

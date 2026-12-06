@@ -1,0 +1,121 @@
+:root {
+	/* Daylight Park — default light theme */
+	--bg-paper: #f4f1e9;
+	--bg-cream: #fffdf7;
+	--bg-sage: #e4ebd9;
+	--bg-forest: #203327;
+	--bg-canopy: #314d3c;
+
+	--header-bg: rgba(244, 241, 233, 0.92);
+	--badge-bg: rgba(255, 253, 247, 0.94);
+	--badge-ink: var(--bg-forest);
+
+	/* Ink */
+	--ink: #1c2e23;
+	--ink-muted: #4b5f52;
+	--ink-on-dark: #f4f1e9;
+	--ink-on-dark-muted: #b7c6ba;
+	--brand-ink: var(--bg-forest);
+
+	/* Accents */
+	--lime: #c9ed63;
+	--lime-hover: #d6f37e;
+	--ink-on-lime: #17271d;
+	--coral: #c84b22;
+	--coral-bright: #fa6d3d;
+	--ink-on-coral: #ffffff;
+
+	/* Buttons & pills */
+	--btn-primary-bg: var(--bg-forest);
+	--btn-primary-ink: var(--ink-on-dark);
+	--btn-primary-hover: var(--bg-canopy);
+	--pill-active-bg: var(--bg-forest);
+	--pill-active-ink: var(--ink-on-dark);
+	--pill-active-hover: var(--bg-canopy);
+
+	/* Borders */
+	--border: rgba(28, 46, 35, 0.14);
+	--border-strong: rgba(28, 46, 35, 0.28);
+	--border-on-dark: rgba(244, 241, 233, 0.2);
+
+	/* Media overlays */
+	--media-ink: #f4f1e9;
+	--media-ink-muted: rgba(244, 241, 233, 0.88);
+	--media-scrim: linear-gradient(180deg, rgba(20, 36, 26, 0.14) 0%, rgba(20, 36, 26, 0.8) 100%);
+
+	/* Typography */
+	--font-display: var(--font-serif), Georgia, 'Times New Roman', serif;
+	--font-body: var(--font-sans), -apple-system, BlinkMacSystemFont, sans-serif;
+
+	--text-hero: clamp(2.5rem, 5.6vw, 4.75rem);
+	--text-h1: clamp(2.1rem, 4.4vw, 3.6rem);
+	--text-h2: clamp(1.65rem, 3.2vw, 2.55rem);
+	--text-h3: clamp(1.2rem, 1.8vw, 1.48rem);
+	--text-lead: clamp(1.02rem, 1.3vw, 1.18rem);
+	--text-body: 1rem;
+	--text-small: 0.875rem;
+	--text-xs: 0.75rem;
+
+	/* Layout */
+	--container-max: 1280px;
+	--gutter: clamp(1.25rem, 4vw, 3rem);
+	--section-y: clamp(4.25rem, 7.5vw, 6.75rem);
+	--header-h: 4.85rem;
+
+	/* Radii */
+	--radius-xs: 4px;
+	--radius-sm: 8px;
+	--radius-md: 12px;
+	--radius-lg: 20px;
+	--radius-pill: 999px;
+
+	/* Shadows */
+	--shadow-soft: 0 14px 34px -14px rgba(28, 46, 35, 0.14);
+	--shadow-card: 0 3px 16px -4px rgba(28, 46, 35, 0.08);
+	--shadow-modal: 0 28px 64px -16px rgba(10, 18, 13, 0.62);
+
+	/* Motion */
+	--ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+	--duration-fast: 180ms;
+	--duration-base: 320ms;
+}
+
+/* Park After Dusk — dark theme */
+[data-theme='dark'] {
+	--bg-paper: #0f1913;
+	--bg-cream: #15231b;
+	--bg-sage: #1b2c22;
+	--bg-forest: #0a120d;
+	--bg-canopy: #22382b;
+
+	--header-bg: rgba(15, 25, 19, 0.92);
+	--badge-bg: rgba(21, 35, 27, 0.92);
+	--badge-ink: #f1ede2;
+
+	--ink: #f1ede2;
+	--ink-muted: #aebfb2;
+	--ink-on-dark: #f4f1e9;
+	--ink-on-dark-muted: #b7c6ba;
+	--brand-ink: #f1ede2;
+
+	--lime: #c9ed63;
+	--lime-hover: #d8f582;
+	--ink-on-lime: #132119;
+	--coral: #f0764c;
+	--coral-bright: #fa6d3d;
+	--ink-on-coral: #132119;
+
+	--btn-primary-bg: var(--lime);
+	--btn-primary-ink: var(--ink-on-lime);
+	--btn-primary-hover: var(--lime-hover);
+	--pill-active-bg: var(--lime);
+	--pill-active-ink: var(--ink-on-lime);
+	--pill-active-hover: var(--lime-hover);
+
+	--border: rgba(241, 237, 226, 0.14);
+	--border-strong: rgba(241, 237, 226, 0.28);
+	--border-on-dark: rgba(241, 237, 226, 0.16);
+
+	--shadow-soft: 0 16px 38px -12px rgba(0, 0, 0, 0.58);
+	--shadow-card: 0 4px 18px -4px rgba(0, 0, 0, 0.44);
+}

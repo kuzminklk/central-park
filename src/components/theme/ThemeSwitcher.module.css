@@ -1,0 +1,25 @@
+.button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 2.35rem;
+	height: 2.35rem;
+	border-radius: var(--radius-pill);
+	border: 1px solid var(--border-strong);
+	color: var(--ink);
+	background: transparent;
+	transition:
+		background-color var(--duration-fast) var(--ease-out),
+		border-color var(--duration-fast) var(--ease-out);
+}
+
+.button:hover {
+	background-color: var(--bg-sage);
+	border-color: var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.button {
+		transition: none;
+	}
+}

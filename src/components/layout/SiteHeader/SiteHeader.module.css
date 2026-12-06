@@ -1,0 +1,64 @@
+.header {
+	position: sticky;
+	top: 0;
+	z-index: 60;
+	background: var(--header-bg);
+	backdrop-filter: blur(12px);
+	border-bottom: 1px solid var(--border);
+}
+
+.inner {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1.25rem;
+	min-height: var(--header-h);
+}
+
+.brand {
+	flex-shrink: 0;
+}
+
+.nav {
+	display: none;
+}
+
+.navList {
+	display: flex;
+	align-items: center;
+	gap: 1.45rem;
+}
+
+.navLink {
+	font-size: var(--text-small);
+	font-weight: 600;
+	color: var(--ink);
+	white-space: nowrap;
+}
+
+.actions {
+	display: flex;
+	align-items: center;
+	gap: 0.65rem;
+}
+
+.desktopOnly {
+	display: none;
+}
+
+.bookBtn {
+	display: none;
+	white-space: nowrap;
+}
+
+@media (min-width: 1120px) {
+	.nav {
+		display: block;
+	}
+	.desktopOnly {
+		display: block;
+	}
+	.bookBtn {
+		display: inline-flex;
+	}
+}

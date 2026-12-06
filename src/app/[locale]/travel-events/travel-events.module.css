@@ -1,0 +1,154 @@
+.sectionHead {
+	max-width: 44rem;
+	display: flex;
+	flex-direction: column;
+	gap: 0.8rem;
+	margin-bottom: 2.5rem;
+}
+
+.sectionTitle {
+	font-size: var(--text-h1);
+}
+
+.sectionLead {
+	color: var(--ink-muted);
+	font-size: var(--text-lead);
+	line-height: 1.65;
+}
+
+.grid {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 1.5rem;
+}
+
+.card {
+	background-color: var(--bg-cream);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-md);
+	overflow: hidden;
+	display: flex;
+	flex-direction: column;
+}
+
+.cardPaper {
+	background-color: var(--bg-paper);
+}
+
+.frame {
+	aspect-ratio: 16 / 10;
+	overflow: hidden;
+}
+
+.image {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.body {
+	padding: 1.4rem;
+	display: flex;
+	flex-direction: column;
+	gap: 0.65rem;
+	flex-grow: 1;
+}
+
+.topRow {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	gap: 0.75rem;
+}
+
+.price {
+	font-size: var(--text-small);
+	font-weight: 700;
+	color: var(--coral);
+	flex-shrink: 0;
+}
+
+.cardTitle {
+	font-size: var(--text-h3);
+}
+
+.routeLine {
+	font-size: var(--text-xs);
+	font-weight: 700;
+	letter-spacing: 0.05em;
+	color: var(--coral);
+}
+
+.cardDesc {
+	font-size: var(--text-small);
+	color: var(--ink-muted);
+	line-height: 1.6;
+}
+
+.callout {
+	margin-top: 2rem;
+	padding: clamp(1.5rem, 3.5vw, 2.25rem);
+	border-radius: var(--radius-md);
+	background-color: var(--bg-sage);
+	border: 1px solid var(--border);
+	display: flex;
+	flex-direction: column;
+	gap: 1.25rem;
+	align-items: flex-start;
+	justify-content: space-between;
+}
+
+.calloutCopy {
+	max-width: 42rem;
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+}
+
+.calloutTitle {
+	font-size: var(--text-h2);
+}
+
+.calloutDesc {
+	font-size: var(--text-small);
+	color: var(--ink-muted);
+	line-height: 1.65;
+}
+
+.certBox {
+	display: flex;
+	flex-direction: column;
+	gap: 1.5rem;
+	align-items: flex-start;
+	justify-content: space-between;
+}
+
+.certCopy {
+	max-width: 42rem;
+	display: flex;
+	flex-direction: column;
+	gap: 0.8rem;
+}
+
+.certDesc {
+	color: var(--ink-on-dark-muted);
+	font-size: var(--text-lead);
+	line-height: 1.65;
+}
+
+@media (min-width: 720px) {
+	.grid {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
+
+@media (min-width: 1080px) {
+	.grid {
+		grid-template-columns: repeat(3, 1fr);
+	}
+	.callout,
+	.certBox {
+		flex-direction: row;
+		align-items: center;
+	}
+}

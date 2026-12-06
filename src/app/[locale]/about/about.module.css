@@ -1,0 +1,108 @@
+.storyGrid {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 2.5rem;
+	align-items: center;
+}
+
+.storyFrame {
+	aspect-ratio: 4 / 5;
+	border-radius: var(--radius-md);
+	overflow: hidden;
+	border: 1px solid var(--border);
+}
+
+.storyImage {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.storyCopy {
+	display: flex;
+	flex-direction: column;
+	gap: 1.2rem;
+	max-width: 36rem;
+}
+
+.storyTitle {
+	font-size: var(--text-h1);
+}
+
+.paragraph {
+	color: var(--ink-muted);
+	line-height: 1.75;
+}
+
+.note {
+	padding: 1.1rem 1.25rem;
+	border-radius: var(--radius-sm);
+	background-color: var(--bg-sage);
+	border: 1px solid var(--border);
+	font-size: var(--text-small);
+	line-height: 1.65;
+}
+
+.spacesHead {
+	display: flex;
+	flex-direction: column;
+	gap: 0.75rem;
+	margin-bottom: 2.5rem;
+}
+
+.spacesTitle {
+	font-size: var(--text-h1);
+}
+
+.spacesGrid {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 1.5rem;
+}
+
+.spaceCard {
+	background-color: var(--bg-paper);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-md);
+	overflow: hidden;
+	display: flex;
+	flex-direction: column;
+}
+
+.spaceFrame {
+	aspect-ratio: 4 / 3;
+	overflow: hidden;
+}
+
+.spaceImage {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.spaceBody {
+	padding: 1.5rem;
+	display: flex;
+	flex-direction: column;
+	gap: 0.65rem;
+}
+
+.spaceTitle {
+	font-size: var(--text-h3);
+}
+
+.spaceDesc {
+	color: var(--ink-muted);
+	font-size: var(--text-small);
+	line-height: 1.65;
+}
+
+@media (min-width: 900px) {
+	.storyGrid {
+		grid-template-columns: 1fr 1.1fr;
+		gap: 4rem;
+	}
+	.spacesGrid {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}

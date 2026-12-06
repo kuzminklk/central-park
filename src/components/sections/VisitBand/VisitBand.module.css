@@ -1,0 +1,131 @@
+.band {
+	display: grid;
+	grid-template-columns: 1fr;
+}
+
+.media {
+	position: relative;
+	min-height: 22rem;
+	overflow: hidden;
+}
+
+.image {
+	width: 100%;
+	height: 100%;
+	max-height: 42rem;
+	object-fit: cover;
+}
+
+.panel {
+	background-color: var(--lime);
+	color: var(--ink-on-lime);
+	padding: clamp(3rem, 6vw, 5.5rem) clamp(1.5rem, 6vw, 4.5rem);
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: flex-start;
+	gap: 1.35rem;
+}
+
+.kicker {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.6rem;
+	font-size: var(--text-xs);
+	font-weight: 700;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--ink-on-lime);
+}
+
+.kicker::before {
+	content: '';
+	width: 1.5rem;
+	height: 1px;
+	background: currentColor;
+}
+
+.title {
+	font-size: var(--text-h1);
+	max-width: 14ch;
+}
+
+.desc {
+	max-width: 26rem;
+	font-size: var(--text-small);
+	line-height: 1.65;
+	color: var(--ink-on-lime);
+}
+
+.actions {
+	display: flex;
+	flex-direction: column;
+	gap: 0.75rem;
+	width: min(100%, 24rem);
+	margin-top: 0.25rem;
+}
+
+.primaryBtn,
+.secondaryBtn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.55rem;
+	min-height: 3rem;
+	padding: 0.75rem 1.35rem;
+	border-radius: var(--radius-pill);
+	font-size: var(--text-small);
+	font-weight: 600;
+	transition: opacity var(--duration-fast) var(--ease-out);
+}
+
+.primaryBtn {
+	background-color: var(--ink-on-lime);
+	color: var(--lime);
+}
+
+.primaryBtn:hover {
+	opacity: 0.9;
+}
+
+.secondaryBtn {
+	border: 1px solid rgba(23, 39, 29, 0.35);
+	color: var(--ink-on-lime);
+}
+
+.secondaryBtn:hover {
+	background-color: rgba(23, 39, 29, 0.08);
+}
+
+.meta {
+	margin-top: 0.5rem;
+	display: flex;
+	flex-direction: column;
+	gap: 0.45rem;
+	font-size: var(--text-small);
+}
+
+.metaLine {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.45rem;
+}
+
+.contactsLink {
+	margin-top: 0.35rem;
+	width: fit-content;
+	font-size: var(--text-small);
+}
+
+@media (min-width: 900px) {
+	.band {
+		grid-template-columns: 52% 48%;
+		min-height: 38rem;
+	}
+	.media {
+		min-height: 100%;
+	}
+	.image {
+		max-height: none;
+	}
+}

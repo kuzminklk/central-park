@@ -1,13 +1,7 @@
 import type {LocalImage, Localized} from './cafe';
 
 export type MenuCategoryId =
-	| 'breakfasts'
-	| 'sandwiches'
-	| 'pizza'
-	| 'mains'
-	| 'bakery'
-	| 'coffee'
-	| 'seasonal';
+	'breakfasts' | 'sandwiches' | 'pizza' | 'mains' | 'bakery' | 'coffee' | 'seasonal';
 
 export type MenuTag = 'signature' | 'seasonal' | 'bakery' | 'zeroProof' | 'altMilk' | 'fitness';
 

@@ -1,6 +1,6 @@
 'use client';
 
-import {useEffect, useRef, useState} from 'react';
+import {useEffect, useRef, useState, useSyncExternalStore} from 'react';
 import {createPortal} from 'react-dom';
 import {Link, usePathname} from '@/i18n/navigation';
 import LocaleSwitcher from '@/components/ui/LocaleSwitcher';
@@ -12,6 +12,8 @@ interface NavItem {
 	readonly label: string;
 }
 
+const emptySubscribe = () => () => {};
+
 export default function MobileNav({
 	items,
 	openLabel,
@@ -20,7 +22,7 @@ export default function MobileNav({
 	languageLabel,
 	bookLabel,
 	phoneHref,
-	phoneDisplay,
+	phoneAria,
 	hoursDisplay,
 	addressDisplay,
 }: {
@@ -31,13 +33,18 @@ export default function MobileNav({
 	languageLabel: string;
 	bookLabel: string;
 	phoneHref: string;
-	phoneDisplay: string;
+	phoneAria: string;
 	hoursDisplay: string;
 	addressDisplay: string;
 }) {
 	const pathname = usePathname();
 	const [openForPath, setOpenForPath] = useState<string | null>(null);
 	const open = openForPath === pathname;
+	const mounted = useSyncExternalStore(
+		emptySubscribe,
+		() => true,
+		() => false,
+	);
 	const triggerRef = useRef<HTMLButtonElement>(null);
 	const closeRef = useRef<HTMLButtonElement>(null);
 
@@ -45,7 +52,10 @@ export default function MobileNav({
 		if (!open) return;
 		const prevOverflow = document.body.style.overflow;
 		document.body.style.overflow = 'hidden';
-		closeRef.current?.focus();
+
+		const frame = window.requestAnimationFrame(() => {
+			closeRef.current?.focus();
+		});
 
 		const onKey = (event: KeyboardEvent) => {
 			if (event.key === 'Escape') {
@@ -55,6 +65,7 @@ export default function MobileNav({
 		};
 		window.addEventListener('keydown', onKey);
 		return () => {
+			window.cancelAnimationFrame(frame);
 			document.body.style.overflow = prevOverflow;
 			window.removeEventListener('keydown', onKey);
 		};
@@ -79,14 +90,16 @@ export default function MobileNav({
 				<MenuIcon size={22} />
 			</button>
 
-			{open && typeof document !== 'undefined'
+			{mounted
 				? createPortal(
 						<div
 							id="mobile-drawer"
 							role="dialog"
 							aria-modal="true"
 							aria-label={navLabel}
-							className={styles.drawer}
+							aria-hidden={!open}
+							inert={!open}
+							className={`${styles.drawer} ${open ? styles.drawerOpen : ''}`}
 						>
 							<div className={styles.drawerHeader}>
 								<LocaleSwitcher ariaLabel={languageLabel} />
@@ -123,11 +136,13 @@ export default function MobileNav({
 							<div className={styles.drawerFooter}>
 								<p className={styles.meta}>{hoursDisplay}</p>
 								<p className={styles.meta}>{addressDisplay}</p>
-								<a href={phoneHref} className={`btn btn--primary ${styles.drawerCta}`}>
+								<a
+									href={phoneHref}
+									className={`btn btn--primary ${styles.drawerCta}`}
+									aria-label={phoneAria}
+								>
 									<Phone size={18} />
-									<span>
-										{bookLabel} · {phoneDisplay}
-									</span>
+									<span>{bookLabel}</span>
 								</a>
 							</div>
 						</div>,

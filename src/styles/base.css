@@ -7,6 +7,7 @@
 html {
 	-webkit-text-size-adjust: 100%;
 	scroll-behavior: smooth;
+	scroll-padding-top: calc(var(--header-h) + 1.25rem);
 	overflow-x: clip;
 }
 
@@ -211,8 +212,12 @@ ol {
 		transform var(--duration-fast) var(--ease-out);
 }
 
+.btn:hover {
+	transform: translateY(-1px);
+}
+
 .btn:active {
-	transform: translateY(1px);
+	transform: translateY(0);
 }
 
 .btn--primary {
@@ -289,13 +294,36 @@ ol {
 	transform: scaleX(1);
 }
 
+[data-reveal] {
+	transition:
+		opacity 520ms var(--ease-out),
+		transform 560ms var(--ease-out);
+}
+
+[data-reveal='hidden'] {
+	opacity: 0;
+	transform: translate3d(0, 18px, 0);
+}
+
+[data-reveal='visible'] {
+	opacity: 1;
+	transform: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
 	.btn,
 	.link-underline::after,
-	.skip-link {
+	.skip-link,
+	[data-reveal] {
 		transition: none;
 	}
+	.btn:hover,
 	.btn:active {
+		transform: none;
+	}
+	[data-reveal='hidden'],
+	[data-reveal='visible'] {
+		opacity: 1;
 		transform: none;
 	}
 }

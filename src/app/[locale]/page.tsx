@@ -118,11 +118,9 @@ export default async function HomePage({params}: {params: Promise<{locale: strin
 				title={tHome('visitTitle')}
 				description={tHome('visitDesc')}
 				cafeLabel={tCommon('callCafe')}
-				phone={info.phone}
 				phoneHref={info.phoneHref}
 				phoneAria={tCommon('phoneAria')}
 				travelLabel={tCommon('callTravel')}
-				travelPhone={info.travelPhone}
 				travelPhoneHref={info.travelPhoneHref}
 				travelPhoneAria={tCommon('travelPhoneAria')}
 				address={info.addressFull}

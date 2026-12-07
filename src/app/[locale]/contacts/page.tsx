@@ -62,6 +62,10 @@ export default async function ContactsPage({params}: {params: Promise<{locale: s
 								<Clock size={16} />
 								<span>{info.hoursDisplay}</span>
 							</p>
+							<p className={`tabular ${styles.metaRow}`}>
+								<Phone size={16} />
+								<span>{info.phone}</span>
+							</p>
 							<p className={styles.subNote}>{info.seasonalHoursNote}</p>
 							<div className={styles.cardAction}>
 								<a
@@ -70,7 +74,7 @@ export default async function ContactsPage({params}: {params: Promise<{locale: s
 									aria-label={tCommon('phoneAria')}
 								>
 									<Phone size={16} />
-									<span className="tabular">{info.phone}</span>
+									<span>{tCommon('bookTable')}</span>
 								</a>
 							</div>
 						</article>
@@ -79,6 +83,10 @@ export default async function ContactsPage({params}: {params: Promise<{locale: s
 							<span className="label">{info.travelHoursDisplay}</span>
 							<h2 className={`display ${styles.cardTitle}`}>{tContacts('travelCardTitle')}</h2>
 							<p className={styles.cardDesc}>{tContacts('travelCardDesc')}</p>
+							<p className={`tabular ${styles.metaRow}`}>
+								<Phone size={16} />
+								<span>{info.travelPhone}</span>
+							</p>
 							<div className={styles.cardAction}>
 								<a
 									href={info.travelPhoneHref}
@@ -86,7 +94,7 @@ export default async function ContactsPage({params}: {params: Promise<{locale: s
 									aria-label={tCommon('travelPhoneAria')}
 								>
 									<Compass size={16} />
-									<span className="tabular">{info.travelPhone}</span>
+									<span>{tCommon('callTravel')}</span>
 								</a>
 							</div>
 						</article>

@@ -104,9 +104,7 @@ export default async function TravelEventsPage({params}: {params: Promise<{local
 							aria-label={tCommon('travelPhoneAria')}
 						>
 							<Compass size={17} />
-							<span>
-								{tPage('travelCta')} · {info.travelPhone}
-							</span>
+							<span>{tPage('travelCta')}</span>
 						</a>
 					</div>
 				</div>

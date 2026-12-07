@@ -76,7 +76,11 @@
 	border-radius: var(--radius-pill);
 	font-size: var(--text-small);
 	font-weight: 600;
-	transition: opacity var(--duration-fast) var(--ease-out);
+	transition:
+		background-color var(--duration-fast) var(--ease-out),
+		border-color var(--duration-fast) var(--ease-out),
+		opacity var(--duration-fast) var(--ease-out),
+		transform var(--duration-fast) var(--ease-out);
 }
 
 .primaryBtn {
@@ -86,6 +90,7 @@
 
 .primaryBtn:hover {
 	opacity: 0.9;
+	transform: translateY(-1px);
 }
 
 .secondaryBtn {
@@ -95,6 +100,12 @@
 
 .secondaryBtn:hover {
 	background-color: rgba(23, 39, 29, 0.08);
+	transform: translateY(-1px);
+}
+
+.primaryBtn:active,
+.secondaryBtn:active {
+	transform: translateY(0);
 }
 
 .meta {
@@ -127,5 +138,18 @@
 	}
 	.image {
 		max-height: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.primaryBtn,
+	.secondaryBtn {
+		transition: none;
+	}
+	.primaryBtn:hover,
+	.secondaryBtn:hover,
+	.primaryBtn:active,
+	.secondaryBtn:active {
+		transform: none;
 	}
 }

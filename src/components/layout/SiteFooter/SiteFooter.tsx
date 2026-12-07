@@ -52,9 +52,7 @@ export default async function SiteFooter() {
 								aria-label={tCommon('phoneAria')}
 							>
 								<Phone size={17} />
-								<span>
-									{tCommon('bookTable')} · {info.phone}
-								</span>
+								<span>{tCommon('bookTable')}</span>
 							</a>
 							<a
 								href={info.travelPhoneHref}
@@ -62,7 +60,7 @@ export default async function SiteFooter() {
 								aria-label={tCommon('travelPhoneAria')}
 							>
 								<Compass size={17} />
-								<span>{info.travelPhone}</span>
+								<span>{tCommon('callTravel')}</span>
 							</a>
 						</div>
 					</div>

@@ -72,7 +72,7 @@ export default async function SiteHeader() {
 						languageLabel={tA11y('languageSwitch')}
 						bookLabel={tCommon('bookTable')}
 						phoneHref={info.phoneHref}
-						phoneDisplay={info.phone}
+						phoneAria={tCommon('phoneAria')}
 						hoursDisplay={info.hoursDisplay}
 						addressDisplay={info.addressShort}
 					/>

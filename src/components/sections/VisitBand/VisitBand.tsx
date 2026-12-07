@@ -8,11 +8,9 @@ export default function VisitBand({
 	title,
 	description,
 	cafeLabel,
-	phone,
 	phoneHref,
 	phoneAria,
 	travelLabel,
-	travelPhone,
 	travelPhoneHref,
 	travelPhoneAria,
 	address,
@@ -24,11 +22,9 @@ export default function VisitBand({
 	title: string;
 	description: string;
 	cafeLabel: string;
-	phone: string;
 	phoneHref: string;
 	phoneAria: string;
 	travelLabel: string;
-	travelPhone: string;
 	travelPhoneHref: string;
 	travelPhoneAria: string;
 	address: string;
@@ -59,15 +55,11 @@ export default function VisitBand({
 				<div className={styles.actions}>
 					<a href={phoneHref} className={styles.primaryBtn} aria-label={phoneAria}>
 						<Phone size={16} />
-						<span>
-							{cafeLabel} · {phone}
-						</span>
+						<span>{cafeLabel}</span>
 					</a>
 					<a href={travelPhoneHref} className={styles.secondaryBtn} aria-label={travelPhoneAria}>
 						<Compass size={16} />
-						<span>
-							{travelLabel} · {travelPhone}
-						</span>
+						<span>{travelLabel}</span>
 					</a>
 				</div>
 

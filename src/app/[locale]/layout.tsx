@@ -10,6 +10,7 @@ import {fontVariables} from '@/lib/fonts';
 import SiteHeader from '@/components/layout/SiteHeader/SiteHeader';
 import SiteFooter from '@/components/layout/SiteFooter/SiteFooter';
 import {ThemeScript} from '@/components/theme/ThemeScript';
+import SectionReveal from '@/components/ui/SectionReveal';
 
 type LocaleLayoutProps = {
 	children: React.ReactNode;
@@ -127,6 +128,7 @@ export default async function LocaleLayout({children, params}: LocaleLayoutProps
 					<SiteHeader />
 					<main id="main">{children}</main>
 					<SiteFooter />
+					<SectionReveal />
 				</NextIntlClientProvider>
 				<script
 					type="application/ld+json"

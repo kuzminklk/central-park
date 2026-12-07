@@ -17,6 +17,8 @@
 .drawer {
 	position: fixed;
 	inset: 0;
+	width: 100%;
+	height: 100dvh;
 	z-index: 120;
 	display: flex;
 	flex-direction: column;
@@ -32,10 +34,11 @@
 	align-items: center;
 	justify-content: space-between;
 	gap: 1rem;
+	flex-shrink: 0;
 }
 
 .drawerNav {
-	margin-block: 2rem;
+	margin-block: 1.5rem;
 }
 
 .drawerList {
@@ -62,6 +65,7 @@
 	display: flex;
 	flex-direction: column;
 	gap: 0.6rem;
+	flex-shrink: 0;
 }
 
 .meta {
@@ -75,7 +79,8 @@
 }
 
 @media (min-width: 1120px) {
-	.root {
+	.root,
+	.drawer {
 		display: none;
 	}
 }

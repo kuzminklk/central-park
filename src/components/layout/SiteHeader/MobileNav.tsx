@@ -50,8 +50,16 @@ export default function MobileNav({
 
 	useEffect(() => {
 		if (!open) return;
-		const prevOverflow = document.body.style.overflow;
+		const root = document.documentElement;
+		const prevHtmlOverflow = root.style.overflow;
+		const prevBodyOverflow = document.body.style.overflow;
+		const prevHtmlOverscroll = root.style.overscrollBehavior;
+		const prevBodyOverscroll = document.body.style.overscrollBehavior;
+
+		root.style.overflow = 'hidden';
 		document.body.style.overflow = 'hidden';
+		root.style.overscrollBehavior = 'none';
+		document.body.style.overscrollBehavior = 'none';
 
 		const frame = window.requestAnimationFrame(() => {
 			closeRef.current?.focus();
@@ -66,7 +74,10 @@ export default function MobileNav({
 		window.addEventListener('keydown', onKey);
 		return () => {
 			window.cancelAnimationFrame(frame);
-			document.body.style.overflow = prevOverflow;
+			root.style.overflow = prevHtmlOverflow;
+			document.body.style.overflow = prevBodyOverflow;
+			root.style.overscrollBehavior = prevHtmlOverscroll;
+			document.body.style.overscrollBehavior = prevBodyOverscroll;
 			window.removeEventListener('keydown', onKey);
 		};
 	}, [open]);
@@ -92,60 +103,66 @@ export default function MobileNav({
 
 			{mounted
 				? createPortal(
-						<div
-							id="mobile-drawer"
-							role="dialog"
-							aria-modal="true"
-							aria-label={navLabel}
-							aria-hidden={!open}
-							inert={!open}
-							className={`${styles.drawer} ${open ? styles.drawerOpen : ''}`}
-						>
-							<div className={styles.drawerHeader}>
-								<LocaleSwitcher ariaLabel={languageLabel} />
-								<button
-									ref={closeRef}
-									type="button"
-									className={styles.closeBtn}
-									aria-label={closeLabel}
-									onClick={handleClose}
-								>
-									<CloseIcon size={24} />
-								</button>
-							</div>
+						<>
+							<div
+								aria-hidden="true"
+								className={`${styles.backdrop} ${open ? styles.backdropOpen : ''}`}
+							/>
+							<div
+								id="mobile-drawer"
+								role="dialog"
+								aria-modal="true"
+								aria-label={navLabel}
+								aria-hidden={!open}
+								inert={!open}
+								className={`${styles.drawer} ${open ? styles.drawerOpen : ''}`}
+							>
+								<div className={styles.drawerHeader}>
+									<LocaleSwitcher ariaLabel={languageLabel} />
+									<button
+										ref={closeRef}
+										type="button"
+										className={styles.closeBtn}
+										aria-label={closeLabel}
+										onClick={handleClose}
+									>
+										<CloseIcon size={24} />
+									</button>
+								</div>
 
-							<nav aria-label={navLabel} className={styles.drawerNav}>
-								<ul className={styles.drawerList}>
-									{items.map((item) => {
-										const active = pathname === item.href;
-										return (
-											<li key={item.href}>
-												<Link
-													href={item.href}
-													className={`${styles.drawerLink} ${active ? styles.active : ''}`}
-													onClick={() => setOpenForPath(null)}
-												>
-													{item.label}
-												</Link>
-											</li>
-										);
-									})}
-								</ul>
-							</nav>
+								<nav aria-label={navLabel} className={styles.drawerNav}>
+									<ul className={styles.drawerList}>
+										{items.map((item) => {
+											const active = pathname === item.href;
+											return (
+												<li key={item.href}>
+													<Link
+														href={item.href}
+														className={`${styles.drawerLink} ${active ? styles.active : ''}`}
+														onClick={() => setOpenForPath(null)}
+													>
+														{item.label}
+													</Link>
+												</li>
+											);
+										})}
+									</ul>
+								</nav>
 
-							<div className={styles.drawerFooter}>
-								<p className={styles.meta}>{hoursDisplay}</p>
-								<p className={styles.meta}>{addressDisplay}</p>
-								<a
-									href={phoneHref}
-									className={`btn btn--primary ${styles.drawerCta}`}
-									aria-label={phoneAria}
-								>
-									<Phone size={18} />
-									<span>{bookLabel}</span>
-								</a>
+								<div className={styles.drawerFooter}>
+									<p className={styles.meta}>{hoursDisplay}</p>
+									<p className={styles.meta}>{addressDisplay}</p>
+									<a
+										href={phoneHref}
+										className={`btn btn--primary ${styles.drawerCta}`}
+										aria-label={phoneAria}
+									>
+										<Phone size={18} />
+										<span>{bookLabel}</span>
+									</a>
+								</div>
 							</div>
-						</div>,
+						</>,
 						document.body,
 					)
 				: null}

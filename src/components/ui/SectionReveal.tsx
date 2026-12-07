@@ -4,9 +4,11 @@ import {useEffect} from 'react';
 import {usePathname} from '@/i18n/navigation';
 
 /**
- * Progressive below-the-fold reveal for top-level page sections.
- * Skips the first section to keep initial above-the-fold paint immediate,
- * and cleans up attributes on route change or reduced-motion preference.
+ * Progressive below-the-fold reveal for section inner containers.
+ *
+ * Animates only inner `.container` wrappers inside strictly off-screen
+ * sections so full-bleed section backgrounds and document layout never flash,
+ * blink, or collapse after hydration.
  */
 export default function SectionReveal() {
 	const pathname = usePathname();
@@ -22,7 +24,7 @@ export default function SectionReveal() {
 		const sections = Array.from(document.querySelectorAll<HTMLElement>('main > section'));
 		const observed: HTMLElement[] = [];
 
-		const revealSection = (el: HTMLElement) => {
+		const revealTarget = (el: HTMLElement) => {
 			if (el.dataset.reveal === 'visible') return;
 			el.dataset.reveal = 'visible';
 			const onEnd = () => {
@@ -36,29 +38,31 @@ export default function SectionReveal() {
 				for (const entry of entries) {
 					const target = entry.target as HTMLElement;
 					if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
-						revealSection(target);
+						revealTarget(target);
 						observer.unobserve(target);
 					}
 				}
 			},
-			{threshold: 0, rootMargin: '0px 0px -24px 0px'},
+			{threshold: 0, rootMargin: '0px 0px -16px 0px'},
 		);
 
-		const viewportCutoff = window.innerHeight * 0.96;
+		const viewportCutoff = window.innerHeight + 80;
 		sections.forEach((section, index) => {
 			if (index === 0) return;
+			const target = section.querySelector<HTMLElement>(':scope > .container');
+			if (!target) return;
 			const rect = section.getBoundingClientRect();
-			if (rect.top > viewportCutoff) {
-				section.dataset.reveal = 'hidden';
-				observed.push(section);
-				observer.observe(section);
+			if (rect.top >= viewportCutoff) {
+				target.dataset.reveal = 'hidden';
+				observed.push(target);
+				observer.observe(target);
 			}
 		});
 
 		return () => {
 			observer.disconnect();
-			for (const section of observed) {
-				delete section.dataset.reveal;
+			for (const target of observed) {
+				delete target.dataset.reveal;
 			}
 		};
 	}, [pathname]);

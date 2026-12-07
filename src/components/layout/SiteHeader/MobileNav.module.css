@@ -35,6 +35,9 @@
 	right: 0;
 	bottom: -160px;
 	left: 0;
+	width: 100%;
+	height: calc(100vh + 280px);
+	height: calc(100lvh + 280px);
 	z-index: 119;
 	background-color: var(--bg-paper);
 	opacity: 0;

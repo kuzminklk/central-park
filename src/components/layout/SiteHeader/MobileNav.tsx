@@ -51,15 +51,29 @@ export default function MobileNav({
 	useEffect(() => {
 		if (!open) return;
 		const root = document.documentElement;
+		const body = document.body;
+		const scrollY = window.scrollY;
+		const openedLocationPath = window.location.pathname;
+
 		const prevHtmlOverflow = root.style.overflow;
-		const prevBodyOverflow = document.body.style.overflow;
 		const prevHtmlOverscroll = root.style.overscrollBehavior;
-		const prevBodyOverscroll = document.body.style.overscrollBehavior;
+		const prevBodyOverflow = body.style.overflow;
+		const prevBodyOverscroll = body.style.overscrollBehavior;
+		const prevBodyPosition = body.style.position;
+		const prevBodyTop = body.style.top;
+		const prevBodyLeft = body.style.left;
+		const prevBodyRight = body.style.right;
+		const prevBodyWidth = body.style.width;
 
 		root.style.overflow = 'hidden';
-		document.body.style.overflow = 'hidden';
 		root.style.overscrollBehavior = 'none';
-		document.body.style.overscrollBehavior = 'none';
+		body.style.overflow = 'hidden';
+		body.style.overscrollBehavior = 'none';
+		body.style.position = 'fixed';
+		body.style.top = `-${scrollY}px`;
+		body.style.left = '0';
+		body.style.right = '0';
+		body.style.width = '100%';
 
 		const frame = window.requestAnimationFrame(() => {
 			closeRef.current?.focus();
@@ -75,9 +89,21 @@ export default function MobileNav({
 		return () => {
 			window.cancelAnimationFrame(frame);
 			root.style.overflow = prevHtmlOverflow;
-			document.body.style.overflow = prevBodyOverflow;
 			root.style.overscrollBehavior = prevHtmlOverscroll;
-			document.body.style.overscrollBehavior = prevBodyOverscroll;
+			body.style.overflow = prevBodyOverflow;
+			body.style.overscrollBehavior = prevBodyOverscroll;
+			body.style.position = prevBodyPosition;
+			body.style.top = prevBodyTop;
+			body.style.left = prevBodyLeft;
+			body.style.right = prevBodyRight;
+			body.style.width = prevBodyWidth;
+
+			if (window.location.pathname === openedLocationPath) {
+				const prevScrollBehavior = root.style.scrollBehavior;
+				root.style.scrollBehavior = 'auto';
+				window.scrollTo(0, scrollY);
+				root.style.scrollBehavior = prevScrollBehavior;
+			}
 			window.removeEventListener('keydown', onKey);
 		};
 	}, [open]);

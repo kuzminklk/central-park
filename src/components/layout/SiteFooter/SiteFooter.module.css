@@ -42,7 +42,14 @@
 }
 
 .ctaButton {
-	white-space: nowrap;
+	max-width: 100%;
+	text-align: center;
+}
+
+@media (min-width: 480px) {
+	.ctaButton {
+		white-space: nowrap;
+	}
 }
 
 .grid {
@@ -83,14 +90,23 @@
 
 .contactRow {
 	display: grid;
-	grid-template-columns: 7.5rem 1fr;
-	gap: 0.75rem;
+	grid-template-columns: 1fr;
+	gap: 0.2rem;
 	align-items: baseline;
 }
 
 .contactValue {
 	font-size: var(--text-small);
 	color: var(--ink-on-dark);
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+@media (min-width: 440px) {
+	.contactRow {
+		grid-template-columns: 7.5rem minmax(0, 1fr);
+		gap: 0.75rem;
+	}
 }
 
 .inlineLink {

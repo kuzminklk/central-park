@@ -1,3 +1,4 @@
+import '../globals.css';
 import type {Metadata, Viewport} from 'next';
 import {NextIntlClientProvider, hasLocale} from 'next-intl';
 import {getMessages, getTranslations, setRequestLocale} from 'next-intl/server';
@@ -9,7 +10,6 @@ import {fontVariables} from '@/lib/fonts';
 import SiteHeader from '@/components/layout/SiteHeader/SiteHeader';
 import SiteFooter from '@/components/layout/SiteFooter/SiteFooter';
 import {ThemeScript} from '@/components/theme/ThemeScript';
-import '../globals.css';
 
 type LocaleLayoutProps = {
 	children: React.ReactNode;

@@ -1,6 +1,6 @@
 .hero {
 	display: grid;
-	grid-template-columns: 1fr;
+	grid-template-columns: minmax(0, 1fr);
 	border-bottom: 1px solid var(--border);
 }
 
@@ -44,6 +44,7 @@
 	padding: clamp(1.25rem, 3vw, 2.25rem);
 	min-height: 26rem;
 	display: flex;
+	overflow: hidden;
 }
 
 .frame {

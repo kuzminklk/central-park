@@ -33,6 +33,15 @@
 	--pill-active-ink: var(--ink-on-dark);
 	--pill-active-hover: var(--bg-canopy);
 
+	/* Visit band */
+	--visit-bg: var(--lime);
+	--visit-ink: var(--ink-on-lime);
+	--visit-ink-muted: rgba(23, 39, 29, 0.82);
+	--visit-border: rgba(23, 39, 29, 0.34);
+	--visit-primary-bg: var(--ink-on-lime);
+	--visit-primary-ink: var(--lime);
+	--visit-secondary-hover: rgba(23, 39, 29, 0.08);
+
 	/* Borders */
 	--border: rgba(28, 46, 35, 0.14);
 	--border-strong: rgba(28, 46, 35, 0.28);
@@ -112,10 +121,68 @@
 	--pill-active-ink: var(--ink-on-lime);
 	--pill-active-hover: var(--lime-hover);
 
+	--visit-bg: var(--bg-canopy);
+	--visit-ink: var(--ink-on-dark);
+	--visit-ink-muted: var(--ink-on-dark-muted);
+	--visit-border: var(--border-on-dark);
+	--visit-primary-bg: var(--lime);
+	--visit-primary-ink: var(--ink-on-lime);
+	--visit-secondary-hover: rgba(244, 241, 233, 0.08);
+
 	--border: rgba(241, 237, 226, 0.14);
 	--border-strong: rgba(241, 237, 226, 0.28);
 	--border-on-dark: rgba(241, 237, 226, 0.16);
 
 	--shadow-soft: 0 16px 38px -12px rgba(0, 0, 0, 0.58);
 	--shadow-card: 0 4px 18px -4px rgba(0, 0, 0, 0.44);
+}
+
+/* Pre-script OS dark preference fallback so dark devices never flash light */
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme='light']) {
+		--bg-paper: #0f1913;
+		--bg-cream: #15231b;
+		--bg-sage: #1b2c22;
+		--bg-forest: #0a120d;
+		--bg-canopy: #22382b;
+
+		--header-bg: rgba(15, 25, 19, 0.92);
+		--badge-bg: rgba(21, 35, 27, 0.92);
+		--badge-ink: #f1ede2;
+
+		--ink: #f1ede2;
+		--ink-muted: #aebfb2;
+		--ink-on-dark: #f4f1e9;
+		--ink-on-dark-muted: #b7c6ba;
+		--brand-ink: #f1ede2;
+
+		--lime: #c9ed63;
+		--lime-hover: #d8f582;
+		--ink-on-lime: #132119;
+		--coral: #f0764c;
+		--coral-bright: #fa6d3d;
+		--ink-on-coral: #132119;
+
+		--btn-primary-bg: var(--lime);
+		--btn-primary-ink: var(--ink-on-lime);
+		--btn-primary-hover: var(--lime-hover);
+		--pill-active-bg: var(--lime);
+		--pill-active-ink: var(--ink-on-lime);
+		--pill-active-hover: var(--lime-hover);
+
+		--visit-bg: var(--bg-canopy);
+		--visit-ink: var(--ink-on-dark);
+		--visit-ink-muted: var(--ink-on-dark-muted);
+		--visit-border: var(--border-on-dark);
+		--visit-primary-bg: var(--lime);
+		--visit-primary-ink: var(--ink-on-lime);
+		--visit-secondary-hover: rgba(244, 241, 233, 0.08);
+
+		--border: rgba(241, 237, 226, 0.14);
+		--border-strong: rgba(241, 237, 226, 0.28);
+		--border-on-dark: rgba(241, 237, 226, 0.16);
+
+		--shadow-soft: 0 16px 38px -12px rgba(0, 0, 0, 0.58);
+		--shadow-card: 0 4px 18px -4px rgba(0, 0, 0, 0.44);
+	}
 }

@@ -48,12 +48,8 @@ export default function MenuPreviewSection({
 					</div>
 
 					<div className={styles.grid}>
-						{cards.map((card, index) => (
-							<Link
-								key={card.id}
-								href={`/menu?category=${card.id}`}
-								className={`${styles.card} ${index === 0 ? styles.cardTall : ''}`}
-							>
+						{cards.map((card) => (
+							<Link key={card.id} href={`/menu?category=${card.id}`} className={styles.card}>
 								<div className={styles.photoWrap}>
 									<Image
 										src={card.image.src}

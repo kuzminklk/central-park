@@ -41,8 +41,7 @@
 .visual {
 	position: relative;
 	background-color: var(--bg-canopy);
-	padding: clamp(1.25rem, 3vw, 2.25rem);
-	min-height: 26rem;
+	padding: clamp(1rem, 2.8vw, 2.25rem);
 	display: flex;
 	overflow: hidden;
 }
@@ -50,29 +49,32 @@
 .frame {
 	position: relative;
 	width: 100%;
-	min-height: 24rem;
-	border-radius: var(--radius-xs);
+	aspect-ratio: 4 / 5;
+	max-height: 31rem;
+	background-color: var(--bg-forest);
+	border-radius: var(--radius-md);
 	overflow: hidden;
 }
 
 .image {
 	width: 100%;
 	height: 100%;
-	max-height: 40rem;
 	object-fit: cover;
 }
 
 .openCard {
 	position: absolute;
-	right: 0;
-	bottom: clamp(1.5rem, 4vw, 3rem);
+	right: clamp(1.5rem, 3.5vw, 2.75rem);
+	bottom: clamp(1.5rem, 3.5vw, 2.75rem);
 	background-color: var(--lime);
 	color: var(--ink-on-lime);
-	padding: 1.15rem 1.5rem;
-	min-width: 13.75rem;
+	border-radius: var(--radius-sm);
+	padding: 1.05rem 1.35rem;
+	min-width: 13rem;
+	max-width: calc(100% - 3rem);
 	display: flex;
 	flex-direction: column;
-	gap: 0.25rem;
+	gap: 0.22rem;
 	box-shadow: var(--shadow-soft);
 }
 
@@ -95,21 +97,22 @@
 
 .stamp {
 	position: absolute;
-	right: clamp(1.75rem, 3.5vw, 2.75rem);
-	top: clamp(1.75rem, 3.5vw, 2.75rem);
-	width: 5.75rem;
-	height: 5.75rem;
+	right: clamp(1.75rem, 3.8vw, 3rem);
+	top: clamp(1.75rem, 3.8vw, 3rem);
+	width: 5.5rem;
+	height: 5.5rem;
 	border-radius: 50%;
 	background-color: var(--coral-bright);
+	border: 1px solid rgba(255, 255, 255, 0.28);
 	color: #ffffff;
-	padding: 0.7rem;
+	padding: 0.65rem;
 	display: flex;
 	flex-direction: column;
 	justify-content: space-between;
 	align-items: center;
 	text-align: center;
-	transform: rotate(9deg);
-	font-size: 0.58rem;
+	transform: rotate(8deg);
+	font-size: 0.56rem;
 	font-weight: 700;
 	letter-spacing: 0.09em;
 	line-height: 1.15;
@@ -117,20 +120,22 @@
 }
 
 .stampStar {
-	font-size: 1.25rem;
+	font-size: 1.2rem;
 	line-height: 1;
 }
 
 @media (min-width: 960px) {
 	.hero {
 		grid-template-columns: 49% 51%;
-		min-height: calc(100vh - var(--header-h));
+		min-height: calc(100svh - var(--header-h));
 	}
 	.copy {
 		padding-inline: var(--gutter) clamp(2rem, 5vw, 4.5rem);
 		padding-left: max(var(--gutter), calc((100vw - var(--container-max)) / 2 + var(--gutter)));
 	}
 	.frame {
+		aspect-ratio: auto;
+		max-height: none;
 		min-height: 36rem;
 	}
 }

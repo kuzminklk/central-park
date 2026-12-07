@@ -43,7 +43,7 @@ pnpm format:check     # prettier --check .
 
 **Design & themes.** Reference all colours, fonts, spacing, radii, and shadows from `src/styles/tokens.css` (`:root` and `[data-theme='dark']`). Never hardcode colours that break either Daylight Park or Park After Dusk. `ThemeScript` sets `data-theme` in `<head>` before paint; `ThemeSwitcher` uses `useSyncExternalStore` without `setState` inside `useEffect`.
 
-**Server/client split.** Keep pages and sections as Server Components by default. Use `'use client'` only for interactive islands (`LocaleSwitcher`, `MobileNav`, `ThemeSwitcher`, `MenuExplorer`, `GalleryGrid`).
+**Server/client split.** Keep pages and sections as Server Components by default. Use `'use client'` only for interactive islands (`LocaleSwitcher`, `MobileNav`, `ThemeSwitcher`, `MenuExplorer`, `GalleryGrid`, `SectionReveal`).
 
 **404 and unknown routes.** Keep `experimental.globalNotFound: true` in `next.config.ts`, `export const dynamicParams = false` in `src/app/[locale]/layout.tsx`, and `src/app/global-not-found.tsx`. Never add a `[...rest]` catch-all page.
 
@@ -52,7 +52,7 @@ pnpm format:check     # prettier --check .
 **Git.** Small, descriptive English commits, one change per commit, ending with trailers:
 `Agent: Antigravity`
 `Model: Gemini 4 Neon (High)`
-(Historical initial sketch commits carry `Agent: Codex` / `Model: ChatGPT 5.6 Terra`.)
+(Earlier Antigravity orchestrator commits carry `Model: Gemini 4 Neon (High) Orchestrator`; historical initial sketch commits carry `Agent: Codex` / `Model: ChatGPT 5.6 Terra`.)
 Never put agent or model names into website copy, message catalogues, or application code.
 
 ## Documentation map

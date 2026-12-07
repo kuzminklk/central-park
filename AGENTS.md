@@ -52,7 +52,7 @@ pnpm format:check     # prettier --check .
 **Git.** Small, descriptive English commits, one change per commit, ending with trailers:
 `Agent: Antigravity`
 `Model: Gemini 4 Neon (High)`
-(Earlier Antigravity orchestrator commits carry `Model: Gemini 4 Neon (High) Orchestrator`; historical initial sketch commits carry `Agent: Codex` / `Model: ChatGPT 5.6 Terra`.)
+(Earlier Antigravity orchestrator commits carry `Model: Gemini 4 Neon (High, Orchestrator)`; historical initial sketch commits carry `Agent: Codex` / `Model: ChatGPT 5.6 Terra`.)
 Never put agent or model names into website copy, message catalogues, or application code.
 
 ## Documentation map

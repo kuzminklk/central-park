@@ -55,7 +55,11 @@ export default function ThemeSwitcher({
 
 	useIsomorphicLayoutEffect(() => {
 		const root = document.documentElement;
-		syncDomTheme(theme);
+		// Always sync from readClientTheme() rather than the render-time `theme`
+		// snapshot: during initial hydration, useSyncExternalStore still holds the
+		// server snapshot ('light'), which would otherwise flash light mode for a
+		// frame before the client snapshot ('dark') commits.
+		syncDomTheme(readClientTheme());
 
 		if (typeof MutationObserver === 'undefined') return;
 		const observer = new MutationObserver(() => {

@@ -12,6 +12,14 @@ const script = `(function(){var root=document.documentElement;var theme='light';
 	PREFERS_DARK_QUERY,
 )}).matches){theme='dark';}}catch(e){}root.dataset.theme=theme;root.style.colorScheme=theme;})();`;
 
+const criticalCanvasCss =
+	"html{background-color:#f4f1e9}html[data-theme='dark']{background-color:#0f1913}@media(prefers-color-scheme:dark){html:not([data-theme='light']){background-color:#0f1913}}";
+
 export function ThemeScript() {
-	return <script dangerouslySetInnerHTML={{__html: script}} />;
+	return (
+		<>
+			<style dangerouslySetInnerHTML={{__html: criticalCanvasCss}} />
+			<script dangerouslySetInnerHTML={{__html: script}} />
+		</>
+	);
 }
